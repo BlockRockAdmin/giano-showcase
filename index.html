@@ -114,6 +114,15 @@
   .tl-body b{font-family:var(--mono);color:var(--txt);display:block;margin-bottom:3px;font-size:14px;font-weight:600}
   .tl-body span{color:var(--dim);font-size:13px}
 
+  .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;counter-reset:g}
+  .goal{background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);
+    border-radius:8px;padding:18px 20px 18px 58px;position:relative;counter-increment:g}
+  .goal::before{content:counter(g);position:absolute;left:18px;top:16px;font-family:var(--mono);font-weight:700;font-size:22px;color:var(--acc)}
+  .goal b{font-family:var(--mono);font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+  .goal span{color:var(--dim);font-size:13px}
+  .goal em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;display:block;margin-top:8px}
+  .checks{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:18px}
+  .checks b{color:var(--acc);font-weight:600}
   .creator{text-align:center}
   .creator .lead{margin-left:auto;margin-right:auto}
   .avatar{width:78px;height:78px;border-radius:50%;border:2px solid var(--acc);margin:0 auto 18px;display:block;
@@ -155,8 +164,8 @@
   <div class="stats">
     <div class="stat"><div class="n">10,073</div><div class="l" data-i18n="stat1">Parity cases · 0 diffs</div></div>
     <div class="stat"><div class="n">5,400+</div><div class="l" data-i18n="stat2">Automated tests</div></div>
-    <div class="stat"><div class="n">11</div><div class="l" data-i18n="stat3">Isolated containers</div></div>
-    <div class="stat"><div class="n">2</div><div class="l" data-i18n="stat4">Free MQL5 tools</div></div>
+    <div class="stat"><div class="n">21</div><div class="l" data-i18n="stat3">Isolated containers</div></div>
+    <div class="stat"><div class="n">3</div><div class="l" data-i18n="stat4">Free MQL5 tools</div></div>
   </div>
 
   <section>
@@ -164,10 +173,10 @@
     <h2 data-i18n="h2-markets">Four markets, one discipline</h2>
     <p class="lead" data-i18n="lead-markets">Every market runs on its own isolated engine and broker bridge — nothing shares risk with anything else.</p>
     <div class="stack">
-      <div class="chip"><b data-i18n="mkt1-b">Gold (XAU)</b> <span data-i18n="mkt1-s"> · scalping &amp; swing</span></div>
+      <div class="chip"><b data-i18n="mkt1-b">Gold (XAU)</b> <span data-i18n="mkt1-s"> · session range &amp; swing</span></div>
       <div class="chip"><b data-i18n="mkt2-b">Forex</b> <span data-i18n="mkt2-s"> · majors</span></div>
       <div class="chip"><b data-i18n="mkt3-b">Crypto</b></div>
-      <div class="chip"><b data-i18n="mkt4-b">Equities</b> <span data-i18n="mkt4-s"> · fractional</span></div>
+      <div class="chip"><b data-i18n="mkt4-b">Equities</b> <span data-i18n="mkt4-s"> · shadow &amp; read-only</span></div>
     </div>
   </section>
 
@@ -176,12 +185,15 @@
     <h2 data-i18n="h2-arch">One organism, many nerves</h2>
     <p class="lead" data-i18n="lead-arch">Independent engines trade their own markets through isolated broker bridges. A macro layer reads the regime, and a common rule library makes every language compute the same decision.</p>
     <div class="grid">
-      <div class="card"><h3><span class="ic">▣</span> <span data-i18n="card1-h">Market Engines</span></h3><p data-i18n="card1-p">Dedicated engines for gold scalping & swing, crypto, FX and equities — each with its own management mechanics (grid add-ons, break-even, trailing, time-exit).</p></div>
+      <div class="card"><h3><span class="ic">▣</span> <span data-i18n="card1-h">Market Engines</span></h3><p data-i18n="card1-p">Dedicated engines for gold range & swing, crypto, FX and equities — each with its own management mechanics (grid add-ons, break-even, trailing, time-exit).</p></div>
       <div class="card"><h3><span class="ic">◈</span> <span data-i18n="card2-h">Macro Brain</span></h3><p data-i18n="card2-p">A regime/sentiment layer publishes risk-on/off bias and volatility-aware sizing consumed by every engine — a meta-allocator that follows the regime, not the hype.</p></div>
       <div class="card"><h3><span class="ic">⇆</span> <span data-i18n="card3-h">Broker Bridges</span></h3><p data-i18n="card3-p">Containerized MT5/REST bridges per account, fully isolated, with a reconciliation layer that treats the broker as the single source of truth.</p></div>
       <div class="card"><h3><span class="ic">≡</span> <span data-i18n="card4-h">Common Rule Library</span></h3><p data-i18n="card4-p">One recipe written in MQL5 and ported to Python, proven identical on 10,073 test cases. An EA rebuilt on it reproduced all 109 trades of the original in a 12-month tester run.</p></div>
       <div class="card"><h3><span class="ic">⟲</span> <span data-i18n="card5-h">Management-Aware Backtester</span></h3><p data-i18n="card5-p">A replay engine that models the actual management (add-ons, break-even, trailing, costs), so an edge is tested out-of-sample before a single euro is scaled.</p></div>
       <div class="card"><h3><span class="ic">⛨</span> <span data-i18n="card6-h">Vaults &amp; Copy Guard</span></h3><p data-i18n="card6-p">Each EA lives in its own container, whose network reaches only the broker. Copies toward a real account are capped in euros and armed only by a human click.</p></div>
+      <div class="card"><h3><span class="ic">◉</span> <span data-i18n="card7-h">Local AI</span></h3><p data-i18n="card7-p">Models run on the machine itself, no cloud. A news classifier fine-tuned with QLoRA on a 6 GB GPU, and a 4B instruct model that reviews decisions against written rules. Risk limits stay in code: no model can override them.</p></div>
+      <div class="card"><h3><span class="ic">↺</span> <span data-i18n="card8-h">Recovery Drills</span></h3><p data-i18n="card8-p">Backups go to a NAS every night, and a restore is rehearsed and timed: from the backups alone, on a closed network, the first trading cycle ran after 52 seconds.</p></div>
+      <div class="card"><h3><span class="ic">▤</span> <span data-i18n="card9-h">One Control Room</span></h3><p data-i18n="card9-p">A “Today” page first, every account in one place, one chart with drawing tools and each engine's forecasts, and an assistant beside it.</p></div>
     </div>
   </section>
 
@@ -197,7 +209,28 @@
       <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><b data-i18n="tl3-b">Nov 2026 · Common rule library</b><span data-i18n="tl3-s">MQL5 and Python compute the same decisions: 10,073 cases, 0 differences.</span></div></div>
       <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><b data-i18n="tl4-b">16 Nov · Open-source EA in the MQL5 CodeBase</b><span data-i18n="tl4-s">Giano Session Range Breakout EA, with a hash-chained journal written before every order.</span></div></div>
       <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><b data-i18n="tl5-b">21 Nov · Full production audit</b><span data-i18n="tl5-s">Security, critical code paths, 46 dashboard pages, hardware and backups, with a real restore test.</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><b data-i18n="tl6-b">2 Dec · Common recipe declared stable</b><span data-i18n="tl6-s">666 live snapshots on a demo terminal, 0 divergences between MQL5 and Python. By late December it matched the live engines too: 30 of 30 range signals.</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><b data-i18n="tl7-b">27 Dec · Two honest verdicts</b><span data-i18n="tl7-s">Retested on 21 years of never-seen data (5,083 trades), the session range is slightly negative after costs. Gold scalping is switched off. Negative results are recorded, not hidden.</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><b data-i18n="tl8-b">28 Dec · A new local AI model</b><span data-i18n="tl8-s">Eight open models tested on a 6 GB GPU. The winner, Qwen3 4B Instruct (Apache 2.0), follows written rules in 147 of 210 cases (the old one 84) and never overrode the risk veto (the old one 18 times in 24).</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><b data-i18n="tl9-b">29 Dec · Restore drill</b><span data-i18n="tl9-s">From the backups alone: database in 17 s, dashboard in 34 s, first trading cycle in 52 s.</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><b data-i18n="tl10-b">30 Dec · 2027 goals and a new control room</b><span data-i18n="tl10-s">Six goals with quarterly checks, and a dashboard rebuilt around one page for today and one chart.</span></div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><b data-i18n="tl11-b">31 Dec · Two MQL5 updates</b><span data-i18n="tl11-s">Session Range Breakout EA 1.10, with a server-time shift, and Giano ATR Regime 1.01: both open source and signed.</span></div></div>
     </div>
+  </section>
+
+  <section>
+    <div class="eyebrow" data-i18n="eb-goals">2027</div>
+    <h2 data-i18n="h2-goals">Six goals, measured in public</h2>
+    <p class="lead" data-i18n="lead-goals">At the end of 2026 the machine holds up, but no rule has a proven edge yet. These are the goals for 2027. A goal changes only at a check, with the reason written down.</p>
+    <div class="goals">
+      <div class="goal"><b data-i18n="g1-b">One proven edge</b><span data-i18n="g1-s">At least one rule passes the gate on new signals, after costs.</span><em data-i18n="g1-e">Today: zero</em></div>
+      <div class="goal"><b data-i18n="g2-b">Real money protected, trade by trade</b><span data-i18n="g2-s">A stop, a cap in euros and an engine that follows every real position. Size grows only for a proven rule.</span></div>
+      <div class="goal"><b data-i18n="g3-b">A platform that passes 8 of 8 checks</b><span data-i18n="g3-s">By 31 March, with an encrypted off-site backup that has been restored at least once.</span></div>
+      <div class="goal"><b data-i18n="g4-b">The EA executes, Python watches</b><span data-i18n="g4-s">The range breakout runs in MQL5, with the Python twin in shadow; the trading nodes move to Proxmox.</span></div>
+      <div class="goal"><b data-i18n="g5-b">Equities on one broker</b><span data-i18n="g5-s">The old equities broker is switched off piece by piece; the new one stays read-only until a rule earns more.</span></div>
+      <div class="goal"><b data-i18n="g6-b">One path per order type</b><span data-i18n="g6-s">By 30 June, and the main engine down from 5,305 lines to under 3,000.</span></div>
+    </div>
+    <p class="checks" data-i18n="checks">Checks: <b>31 Mar</b> · <b>30 Jun</b> · <b>30 Sep</b> · <b>31 Dec</b></p>
   </section>
 
   <section>
@@ -226,7 +259,8 @@
     <p class="lead" data-i18n="tools-lead">Free and open, with no promise of profit: tools to read the market, not trading signals.</p>
     <div class="grid">
       <div class="card"><h3><span class="ic">◧</span> <span>Giano Session Range Breakout</span></h3><p data-i18n="tool1-p">Indicator · MetaTrader 5 · free. Marks the session high and low on XAUUSD M15 and shows the first confirmed breakout.</p><a class="btn-outline" href="https://www.mql5.com/en/market/product/202395" target="_blank" rel="noopener" data-i18n="tool1-btn">↗ MQL5 Market</a></div>
-      <div class="card"><h3><span class="ic">◨</span> <span>Giano Session Range Breakout EA</span></h3><p data-i18n="tool2-p">Expert Advisor · MetaTrader 5 · open source. One decision per day, written to a hash-chained journal before every order.</p><a class="btn-outline" href="https://www.mql5.com/en/code/79679" target="_blank" rel="noopener" data-i18n="tool2-btn">↗ MQL5 CodeBase</a></div>
+      <div class="card"><h3><span class="ic">◨</span> <span>Giano Session Range Breakout EA</span></h3><p data-i18n="tool2-p">Expert Advisor · MetaTrader 5 · open source. One decision per day, written to a hash-chained journal before every order. Version 1.10 adds a server-time shift.</p><a class="btn-outline" href="https://www.mql5.com/en/code/79679" target="_blank" rel="noopener" data-i18n="tool2-btn">↗ MQL5 CodeBase</a></div>
+      <div class="card"><h3><span class="ic">◩</span> <span>Giano ATR Regime</span></h3><p data-i18n="tool3-p">Indicator · MetaTrader 5 · open source. Compares the current ATR with its average on closed bars and colours the regime: quiet, normal or volatile. Descriptive only, no signals.</p><a class="btn-outline" href="https://www.mql5.com/en/code/80026" target="_blank" rel="noopener" data-i18n="tool3-btn">↗ MQL5 CodeBase</a></div>
     </div>
     <div class="cta-row"><a class="btn" href="https://www.mql5.com/en/users/alessandro.lupi" target="_blank" rel="noopener" data-i18n="tools-profile">↗ All my MQL5 publications</a></div>
   </section>
@@ -240,9 +274,9 @@
       <div class="chip"><b>PostgreSQL / TimescaleDB</b></div>
       <div class="chip"><b>Redis</b> <span data-i18n="chip3"> · state &amp; bus</span></div>
       <div class="chip"><b>ZeroMQ</b> <span data-i18n="chip4"> · broker bridges</span></div>
-      <div class="chip"><b>LLM</b> <span data-i18n="chip5"> · local, news reading</span></div>
+      <div class="chip"><b>LLM</b> <span data-i18n="chip5"> · local Qwen3 4B, QLoRA classifier</span></div>
       <div class="chip"><b>MQL5</b> <span data-i18n="chip8"> · EAs &amp; indicators</span></div>
-      <div class="chip"><b>Rust</b> <span data-i18n="chip9"> · contract service</span></div>
+      <div class="chip"><b>Rust</b> <span data-i18n="chip9"> · contract service, broker read-only</span></div>
       <div class="chip"><b>Tailscale</b> <span data-i18n="chip6"> · private mesh</span></div>
       <div class="chip"><b>NAS</b> <span data-i18n="chip7"> · disaster recovery</span></div>
     </div>
@@ -258,7 +292,7 @@
   </section>
 
   <footer>
-    <div data-i18n="footer-line">◢ <b>GIANO</b> — engineered by <a href="https://linkvibes.netlify.app/" target="_blank" rel="noopener">Alessandro Lupi</a> · BlockRock · MMXXVI</div>
+    <div data-i18n="footer-line">◢ <b>GIANO</b> — engineered by <a href="https://linkvibes.netlify.app/" target="_blank" rel="noopener">Alessandro Lupi</a> · BlockRock · MMXXVI–MMXXVII</div>
     <p class="disc" data-i18n="disc">Showcase page. It describes architecture and method; it shows no performance data and is not a trading signal. Not financial advice.</p>
   </footer>
 
@@ -275,15 +309,21 @@ const I18N = {
     "stat1":"Parity cases · 0 diffs","stat2":"Automated tests","stat3":"Isolated containers","stat4":"Free MQL5 tools",
     "eb-markets":"Markets","h2-markets":"Four markets, one discipline",
     "lead-markets":"Every market runs on its own isolated engine and broker bridge — nothing shares risk with anything else.",
-    "mkt1-b":"Gold (XAU)","mkt1-s":" · scalping &amp; swing","mkt2-b":"Forex","mkt2-s":" · majors","mkt3-b":"Crypto","mkt4-b":"Equities","mkt4-s":" · fractional",
+    "mkt1-b":"Gold (XAU)","mkt1-s":" · session range &amp; swing","mkt2-b":"Forex","mkt2-s":" · majors","mkt3-b":"Crypto","mkt4-b":"Equities","mkt4-s":" · shadow &amp; read-only",
     "eb-arch":"Architecture","h2-arch":"One organism, many nerves",
     "lead-arch":"Independent engines trade their own markets through isolated broker bridges. A macro layer reads the regime, and a common rule library makes every language compute the same decision.",
-    "card1-h":"Market Engines","card1-p":"Dedicated engines for gold scalping & swing, crypto, FX and equities — each with its own management mechanics (grid add-ons, break-even, trailing, time-exit).",
+    "card1-h":"Market Engines","card1-p":"Dedicated engines for gold range & swing, crypto, FX and equities — each with its own management mechanics (grid add-ons, break-even, trailing, time-exit).",
     "card2-h":"Macro Brain","card2-p":"A regime/sentiment layer publishes risk-on/off bias and volatility-aware sizing consumed by every engine — a meta-allocator that follows the regime, not the hype.",
     "card3-h":"Broker Bridges","card3-p":"Containerized MT5/REST bridges per account, fully isolated, with a reconciliation layer that treats the broker as the single source of truth.",
     "card4-h":"Common Rule Library","card4-p":"One recipe written in MQL5 and ported to Python, proven identical on 10,073 test cases. An EA rebuilt on it reproduced all 109 trades of the original in a 12-month tester run.",
     "card5-h":"Management-Aware Backtester","card5-p":"A replay engine that models the actual management (add-ons, break-even, trailing, costs), so an edge is tested out-of-sample before a single euro is scaled.",
     "card6-h":"Vaults &amp; Copy Guard","card6-p":"Each EA lives in its own container, whose network reaches only the broker. Copies toward a real account are capped in euros and armed only by a human click.",
+    "card7-h":"Local AI",
+    "card7-p":"Models run on the machine itself, no cloud. A news classifier fine-tuned with QLoRA on a 6 GB GPU, and a 4B instruct model that reviews decisions against written rules. Risk limits stay in code: no model can override them.",
+    "card8-h":"Recovery Drills",
+    "card8-p":"Backups go to a NAS every night, and a restore is rehearsed and timed: from the backups alone, on a closed network, the first trading cycle ran after 52 seconds.",
+    "card9-h":"One Control Room",
+    "card9-p":"A “Today” page first, every account in one place, one chart with drawing tools and each engine's forecasts, and an assistant beside it.",
     "eb-track":"Track Record","h2-track":"Built in iterations, not on slides",
     "lead-track":"Every capability shipped as its own verified phase before the next one. The dates below are the real build order.",
     "tl1-b":"Oct 2026 · EA vaults","tl1-s":"Expert Advisors run in isolated containers with a broker-only firewall; the broker is the single source of truth.",
@@ -291,6 +331,35 @@ const I18N = {
     "tl3-b":"Nov 2026 · Common rule library","tl3-s":"MQL5 and Python compute the same decisions: 10,073 cases, 0 differences.",
     "tl4-b":"16 Nov · Open-source EA in the MQL5 CodeBase","tl4-s":"Giano Session Range Breakout EA, with a hash-chained journal written before every order.",
     "tl5-b":"21 Nov · Full production audit","tl5-s":"Security, critical code paths, 46 dashboard pages, hardware and backups, with a real restore test.",
+    "tl6-b":"2 Dec · Common recipe declared stable",
+    "tl6-s":"666 live snapshots on a demo terminal, 0 divergences between MQL5 and Python. By late December it matched the live engines too: 30 of 30 range signals.",
+    "tl7-b":"27 Dec · Two honest verdicts",
+    "tl7-s":"Retested on 21 years of never-seen data (5,083 trades), the session range is slightly negative after costs. Gold scalping is switched off. Negative results are recorded, not hidden.",
+    "tl8-b":"28 Dec · A new local AI model",
+    "tl8-s":"Eight open models tested on a 6 GB GPU. The winner, Qwen3 4B Instruct (Apache 2.0), follows written rules in 147 of 210 cases (the old one 84) and never overrode the risk veto (the old one 18 times in 24).",
+    "tl9-b":"29 Dec · Restore drill",
+    "tl9-s":"From the backups alone: database in 17 s, dashboard in 34 s, first trading cycle in 52 s.",
+    "tl10-b":"30 Dec · 2027 goals and a new control room",
+    "tl10-s":"Six goals with quarterly checks, and a dashboard rebuilt around one page for today and one chart.",
+    "tl11-b":"31 Dec · Two MQL5 updates",
+    "tl11-s":"Session Range Breakout EA 1.10, with a server-time shift, and Giano ATR Regime 1.01: both open source and signed.",
+    "eb-goals":"2027",
+    "h2-goals":"Six goals, measured in public",
+    "lead-goals":"At the end of 2026 the machine holds up, but no rule has a proven edge yet. These are the goals for 2027. A goal changes only at a check, with the reason written down.",
+    "g1-b":"One proven edge",
+    "g1-s":"At least one rule passes the gate on new signals, after costs.",
+    "g1-e":"Today: zero",
+    "g2-b":"Real money protected, trade by trade",
+    "g2-s":"A stop, a cap in euros and an engine that follows every real position. Size grows only for a proven rule.",
+    "g3-b":"A platform that passes 8 of 8 checks",
+    "g3-s":"By 31 March, with an encrypted off-site backup that has been restored at least once.",
+    "g4-b":"The EA executes, Python watches",
+    "g4-s":"The range breakout runs in MQL5, with the Python twin in shadow; the trading nodes move to Proxmox.",
+    "g5-b":"Equities on one broker",
+    "g5-s":"The old equities broker is switched off piece by piece; the new one stays read-only until a rule earns more.",
+    "g6-b":"One path per order type",
+    "g6-s":"By 30 June, and the main engine down from 5,305 lines to under 3,000.",
+    "checks":"Checks: <b>31 Mar</b> · <b>30 Jun</b> · <b>30 Sep</b> · <b>31 Dec</b>",
     "eb-doc":"Doctrine","h2-doc":"Rigid rules, measured truth","lead-doc":"Principles distilled from hundreds of audits — the philosophy that keeps the system honest.",
     "doc1-b":"The edge is in the management.","doc1-s":"Entries are commodities; the durable advantage lives in how a position is grown, protected and exited.",
     "doc2-b":"Validate before you trust.","doc2-s":"Every metric reconciles to the broker. No number drives a decision until it survives out-of-sample, cost-corrected testing.",
@@ -299,22 +368,24 @@ const I18N = {
     "lead-relay":"Most ideas fail. The pipeline is built to find out early and cheaply.",
     "flow1":"Idea","flow2":"protocol written before the data","flow3":"shadow run","flow4":"MT5 Strategy Tester","flow5":"demo vault","flow6":"verdict",
     "eb-stack":"Stack","h2-stack":"Built for resilience",
-    "chip1":" · async core","chip2":" · isolated services","chip3":" · state &amp; bus","chip4":" · broker bridges","chip5":" · local, news reading","chip6":" · private mesh","chip7":" · disaster recovery",
+    "chip1":" · async core","chip2":" · isolated services","chip3":" · state &amp; bus","chip4":" · broker bridges","chip5":" · local Qwen3 4B, QLoRA classifier","chip6":" · private mesh","chip7":" · disaster recovery",
     "eb-creator":"Creator",
     "creator-lead":"Computer Engineering · programming, creation, innovation. Giano is one of several projects — explore the rest on my hub.",
     "btn-allprojects2":"↗ All my projects · LinkVibes",
-    "footer-line":'◢ <b>GIANO</b> — engineered by <a href="https://linkvibes.netlify.app/" target="_blank" rel="noopener">Alessandro Lupi</a> · BlockRock · MMXXVI',
+    "footer-line":'◢ <b>GIANO</b> — engineered by <a href="https://linkvibes.netlify.app/" target="_blank" rel="noopener">Alessandro Lupi</a> · BlockRock · MMXXVI–MMXXVII',
     "disc":"Showcase page. It describes architecture and method; it shows no performance data and is not a trading signal. Not financial advice.",
     "tools-eb":"Free Tools",
     "tools-h2":"Open for the MQL5 community",
     "tools-lead":"Free and open, with no promise of profit: tools to read the market, not trading signals.",
     "tool1-p":"Indicator · MetaTrader 5 · free. Marks the session high and low on XAUUSD M15 and shows the first confirmed breakout.",
     "tool1-btn":"↗ MQL5 Market",
-    "tool2-p":"Expert Advisor · MetaTrader 5 · open source. One decision per day, written to a hash-chained journal before every order.",
+    "tool2-p":"Expert Advisor · MetaTrader 5 · open source. One decision per day, written to a hash-chained journal before every order. Version 1.10 adds a server-time shift.",
     "tool2-btn":"↗ MQL5 CodeBase",
+    "tool3-p":"Indicator · MetaTrader 5 · open source. Compares the current ATR with its average on closed bars and colours the regime: quiet, normal or volatile. Descriptive only, no signals.",
+    "tool3-btn":"↗ MQL5 CodeBase",
     "tools-profile":"↗ All my MQL5 publications",
     "chip8":" · EAs &amp; indicators",
-    "chip9":" · contract service"
+    "chip9":" · contract service, broker read-only"
   },
   it: {
     "tg-label":"✈ Telegram","pill":"PRIMA IN OMBRA · DEMO",
@@ -325,15 +396,21 @@ const I18N = {
     "stat1":"Casi di parità · 0 differenze","stat2":"Test automatici","stat3":"Contenitori isolati","stat4":"Strumenti MQL5 gratuiti",
     "eb-markets":"Mercati","h2-markets":"Quattro mercati, una sola disciplina",
     "lead-markets":"Ogni mercato gira sul proprio motore isolato e sul proprio ponte broker — nessuno condivide rischio con gli altri.",
-    "mkt1-b":"Oro (XAU)","mkt1-s":" · scalping &amp; swing","mkt2-b":"Forex","mkt2-s":" · majors","mkt3-b":"Crypto","mkt4-b":"Azionario","mkt4-s":" · frazionario",
+    "mkt1-b":"Oro (XAU)","mkt1-s":" · range di sessione &amp; swing","mkt2-b":"Forex","mkt2-s":" · majors","mkt3-b":"Crypto","mkt4-b":"Azionario","mkt4-s":" · in ombra e in sola lettura",
     "eb-arch":"Architettura","h2-arch":"Un organismo, tanti nervi",
     "lead-arch":"Motori indipendenti operano sui propri mercati attraverso ponti broker isolati. Un livello macro legge il regime, e una libreria di regole comune fa calcolare a ogni linguaggio la stessa decisione.",
-    "card1-h":"Motori di Mercato","card1-p":"Motori dedicati per oro scalping & swing, crypto, forex ed equity — ognuno con la propria meccanica di gestione (griglie add-on, break-even, trailing, uscita a tempo).",
+    "card1-h":"Motori di Mercato","card1-p":"Motori dedicati per oro range & swing, crypto, forex ed equity — ognuno con la propria meccanica di gestione (griglie add-on, break-even, trailing, uscita a tempo).",
     "card2-h":"Cervello Macro","card2-p":"Un livello di regime/sentiment pubblica un bias risk-on/off e un sizing sensibile alla volatilità, consumato da ogni motore — un meta-allocatore che segue il regime, non l'hype.",
     "card3-h":"Ponti Broker","card3-p":"Ponti MT5/REST containerizzati per ogni conto, completamente isolati, con un livello di riconciliazione che tratta il broker come unica fonte di verità.",
     "card4-h":"Libreria di regole comune","card4-p":"Una sola ricetta scritta in MQL5 e portata in Python, identica su 10.073 casi di prova. Un EA ricostruito su di essa ha rifatto tutti i 109 trade dell'originale in 12 mesi di Tester.",
     "card5-h":"Backtester Consapevole della Gestione","card5-p":"Un motore di replay che modella la gestione reale (add-on, break-even, trailing, costi), così un vantaggio si prova fuori campione prima di scalare anche un solo euro.",
     "card6-h":"Cassaforti e copia protetta","card6-p":"Ogni EA vive in un suo contenitore, la cui rete raggiunge solo il broker. Le copie verso un conto reale hanno un tetto in euro e si armano solo con un clic umano.",
+    "card7-h":"IA locale",
+    "card7-p":"I modelli girano sulla macchina, senza cloud. Un classificatore delle notizie addestrato con QLoRA su una scheda video da 6 GB, e un modello da 4B che controlla le decisioni contro regole scritte. I limiti di rischio restano nel codice: nessun modello li può scavalcare.",
+    "card8-h":"Prove di ripristino",
+    "card8-p":"Le copie vanno su un NAS ogni notte, e il ripristino si prova a cronometro: dalle sole copie, su rete chiusa, il primo ciclo di trading è partito dopo 52 secondi.",
+    "card9-h":"Una sola sala comandi",
+    "card9-p":"Prima la pagina «Oggi», tutti i conti in un posto, un solo grafico con gli strumenti di disegno e le previsioni di ogni motore, e un assistente accanto.",
     "eb-track":"Storico","h2-track":"Costruito per iterazioni, non su slide",
     "lead-track":"Ogni capacità è nata come una fase verificata prima della successiva. Le date qui sotto sono il vero ordine di costruzione.",
     "tl1-b":"Ott 2026 · Cassaforti degli EA","tl1-s":"Gli Expert Advisor girano in contenitori isolati, con un firewall che lascia passare solo il broker; il broker è l'unica fonte di verità.",
@@ -341,6 +418,35 @@ const I18N = {
     "tl3-b":"Nov 2026 · Libreria di regole comune","tl3-s":"MQL5 e Python calcolano le stesse decisioni: 10.073 casi, 0 differenze.",
     "tl4-b":"16 nov · EA open source nel CodeBase MQL5","tl4-s":"Giano Session Range Breakout EA, con un registro a catena scritto prima di ogni ordine.",
     "tl5-b":"21 nov · Audit completo della produzione","tl5-s":"Sicurezza, codice critico, 46 pagine della dashboard, hardware e copie, con una vera prova di ripristino.",
+    "tl6-b":"2 dic · Ricetta comune dichiarata stabile",
+    "tl6-s":"666 fotografie dal vivo su un terminale demo, 0 differenze tra MQL5 e Python. A fine dicembre coincide anche coi motori veri: 30 segnali del range su 30.",
+    "tl7-b":"27 dic · Due verdetti onesti",
+    "tl7-s":"Riprovata su 21 anni di dati mai guardati (5.083 operazioni), la rottura del range è appena negativa dopo i costi. Lo scalping sull'oro è spento. I risultati negativi si registrano, non si nascondono.",
+    "tl8-b":"28 dic · Un nuovo modello di IA locale",
+    "tl8-s":"Otto modelli aperti provati su una scheda video da 6 GB. Vince Qwen3 4B Instruct (Apache 2.0): segue le regole scritte in 147 casi su 210 (il vecchio 84) e non ha mai scavalcato il blocco del rischio (il vecchio 18 volte su 24).",
+    "tl9-b":"29 dic · Prova di ripristino",
+    "tl9-s":"Dalle sole copie: database in 17 s, dashboard in 34 s, primo ciclo di trading in 52 s.",
+    "tl10-b":"30 dic · Obiettivi 2027 e nuova sala comandi",
+    "tl10-s":"Sei obiettivi con controlli ogni tre mesi, e una dashboard rifatta attorno a una pagina per oggi e a un solo grafico.",
+    "tl11-b":"31 dic · Due aggiornamenti MQL5",
+    "tl11-s":"Session Range Breakout EA 1.10, con lo spostamento dell'ora del server, e Giano ATR Regime 1.01: entrambi open source e firmati.",
+    "eb-goals":"2027",
+    "h2-goals":"Sei obiettivi, misurati in pubblico",
+    "lead-goals":"A fine 2026 la macchina regge, ma nessuna regola ha ancora un vantaggio provato. Questi sono gli obiettivi del 2027. Un obiettivo cambia solo a un controllo, col perché scritto.",
+    "g1-b":"Un vantaggio provato",
+    "g1-s":"Almeno una regola supera la porta sui segnali nuovi, dopo i costi.",
+    "g1-e":"Oggi: zero",
+    "g2-b":"Soldi veri protetti, operazione per operazione",
+    "g2-s":"Uno stop, un tetto in euro e un motore che segue ogni posizione vera. Il lotto sale solo per una regola provata.",
+    "g3-b":"Una piattaforma che passa 8 controlli su 8",
+    "g3-s":"Entro il 31 marzo, con una copia cifrata fuori casa ripristinata almeno una volta.",
+    "g4-b":"L'EA esegue, Python osserva",
+    "g4-s":"La rottura del range gira in MQL5, col gemello Python in ombra; i nodi di trading passano su Proxmox.",
+    "g5-b":"Azionario su un solo broker",
+    "g5-s":"Il vecchio broker azionario si spegne un pezzo alla volta; il nuovo resta in sola lettura finché una regola non se lo guadagna.",
+    "g6-b":"Un solo percorso per tipo di ordine",
+    "g6-s":"Entro il 30 giugno, e il motore principale da 5.305 righe a meno di 3.000.",
+    "checks":"Controlli: <b>31 mar</b> · <b>30 giu</b> · <b>30 set</b> · <b>31 dic</b>",
     "eb-doc":"Dottrina","h2-doc":"Regole rigide, verità misurata","lead-doc":"Principi distillati da centinaia di audit — la filosofia che tiene onesto il sistema.",
     "doc1-b":"Il vantaggio sta nella gestione.","doc1-s":"Gli ingressi sono commodity; il vantaggio duraturo vive in come una posizione viene fatta crescere, protetta e chiusa.",
     "doc2-b":"Valida prima di fidarti.","doc2-s":"Ogni metrica si riconcilia col broker. Nessun numero guida una decisione finché non supera un test out-of-sample, corretto per i costi.",
@@ -349,22 +455,24 @@ const I18N = {
     "lead-relay":"La maggior parte delle idee fallisce. La catena serve a scoprirlo presto e a basso costo.",
     "flow1":"Idea","flow2":"protocollo scritto prima dei dati","flow3":"prova in ombra","flow4":"Strategy Tester MT5","flow5":"cassaforte demo","flow6":"verdetto",
     "eb-stack":"Stack","h2-stack":"Costruito per resistere",
-    "chip1":" · core async","chip2":" · servizi isolati","chip3":" · stato &amp; bus","chip4":" · ponti broker","chip5":" · locali, lettura delle notizie","chip6":" · rete privata","chip7":" · disaster recovery",
+    "chip1":" · core async","chip2":" · servizi isolati","chip3":" · stato &amp; bus","chip4":" · ponti broker","chip5":" · Qwen3 4B locale, classificatore QLoRA","chip6":" · rete privata","chip7":" · disaster recovery",
     "eb-creator":"Creatore",
     "creator-lead":"Ingegneria Informatica · programmazione, creazione, innovazione. Giano è uno dei vari progetti — esplora gli altri sul mio hub.",
     "btn-allprojects2":"↗ Tutti i miei progetti · LinkVibes",
-    "footer-line":'◢ <b>GIANO</b> — sviluppato da <a href="https://linkvibes.netlify.app/" target="_blank" rel="noopener">Alessandro Lupi</a> · BlockRock · MMXXVI',
+    "footer-line":'◢ <b>GIANO</b> — sviluppato da <a href="https://linkvibes.netlify.app/" target="_blank" rel="noopener">Alessandro Lupi</a> · BlockRock · MMXXVI–MMXXVII',
     "disc":"Pagina vetrina. Descrive architettura e metodo; non mostra dati di performance e non è un segnale di trading. Non è consulenza finanziaria.",
     "tools-eb":"Strumenti gratuiti",
     "tools-h2":"Aperti alla community MQL5",
     "tools-lead":"Gratuiti e aperti, senza promesse di guadagno: strumenti per leggere il mercato, non segnali di trading.",
     "tool1-p":"Indicatore · MetaTrader 5 · gratuito. Segna massimo e minimo della sessione su XAUUSD M15 e mostra la prima rottura confermata.",
     "tool1-btn":"↗ Market MQL5",
-    "tool2-p":"Expert Advisor · MetaTrader 5 · open source. Una decisione al giorno, scritta in un registro a catena prima di ogni ordine.",
+    "tool2-p":"Expert Advisor · MetaTrader 5 · open source. Una decisione al giorno, scritta in un registro a catena prima di ogni ordine. La versione 1.10 aggiunge lo spostamento dell'ora del server.",
     "tool2-btn":"↗ CodeBase MQL5",
+    "tool3-p":"Indicatore · MetaTrader 5 · open source. Confronta l'ATR di adesso con la sua media sulle barre chiuse e colora il regime: calmo, normale o agitato. Solo descrittivo, nessun segnale.",
+    "tool3-btn":"↗ CodeBase MQL5",
     "tools-profile":"↗ Tutte le mie pubblicazioni MQL5",
     "chip8":" · EA e indicatori",
-    "chip9":" · servizio del contratto"
+    "chip9":" · servizio del contratto, broker in sola lettura"
   }
 };
 
